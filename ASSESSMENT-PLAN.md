@@ -11,5 +11,21 @@ Configure EACH VM's networks correctly on the Vcenter homepage. Configuration fo
 
 - This is a crucial step and if not configured correctly can lead to networking problems in the future.
 
-**2nd ** step is to configure the VM's themselves correctly with the correct networking information. 
+**2nd** step is to configure the VM's themselves with the correct networking information. 
+
+The first step is to configure the interfaces on FW01. 
+- Select option 1 on FW01 to assign interfaces. 
+- Interface #1 should be **WAN**
+- Interface #2  should be **LAN**
+- After this is complete, addresses must be assigned to each interface.
+- WAN ADDRESS SHOULD BE: **10.0.17.102**
+> DO NOT USE DHCP
+> 24 BIT SUBNET MASK
+> UPSTREAM GATEWAY IS 10.0.17.2
+> IPV4 NAME SERVER IS SAME AS ABOVE GATEWAY
+> NO IPV6 OR DHCP
+> NO TO HTTP GUI
+
+> LAN ADDRESS SHOULD BE SET TO: 
+
 
