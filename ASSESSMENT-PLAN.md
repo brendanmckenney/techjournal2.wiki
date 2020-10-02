@@ -100,7 +100,7 @@ Will give you a DNS error but go ahead anyway.
 
 - **NEXT**, go to the DNS tab within server manager and find DNS Manager.
 Create a new forward lookup zone 
-![](https://imgur.com/WlgCOwk)
+![click here!](https://imgur.com/WlgCOwk)
 - Select new host and enter the following information that refers to FW01.
 - HOST: fw01-brendan
 - IP ADDRESS: 10.0.5.2
