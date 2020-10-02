@@ -46,6 +46,8 @@ The first step is to configure the interfaces on FW01.
 
 - First step after logging into WKS01 is to create new Administrator account. This can be accomplished by searching "lusrmgr.msc" and creating  new user "brendan.mckenney-loc" that is an admin
 
+Your hostname/computer name should be set to wks01-yourfirstname, you will need to figure out how to do this.
+
 - Second step is to configure network settings. Go to IPv4 settings and enter the following:
 - **IP ADDRESS: 10.0.5.100**
 - **SUBNET MASK: 255.255.255.0**
@@ -70,5 +72,44 @@ System Wizard:  Configure WAN Interface
 - RFC1918 Networks:  Uncheck "Block private networks from entering via WAN"
 System / User Manager:  Set Root Password
 Up to you. If you set it, then you need to remember it!
+
+
+**- BEGIN AD01 CONFIGURATION -**
+
+Configure the local server on server manager.
+- IP Address:  10.0.5.5
+- Netmask: 255.255.255.0
+- Gateway 10.0.5.2 (Make sure fw01 is running).
+- DNS 10.0.5.2
+- Discoverable option.  If this dialog shows up, select Yes for those systems on your LAN.
+- Computer name:  ad01-yourname (make sure you get this right)
+
+- Check networking after these steps to ensure I can connect to outside internet
+
+- INSTALL ADDS ROLE USING > MANAGE > ADD ROLES AND FEATURES on Local Server Tab
+- After this, Active Directory Domain Services -> Add Features -> Pick Active Directory Domain 
+- Choose the restart destination server option and select yes on the confirmation dialog.  
+
+After the system has restarted, click on the flag with the warning icon and click promote this server to a domain controller.
+
+Click Add a New Forest, and name it brendan.local
+
+Enter a DSRM password (used to recover directory)
+
+Will give you a DNS error but go ahead anyway.
+
+- **NEXT**, go to the DNS tab within server manager and find DNS Manager.
+Create a new forward lookup zone 
+![](https://imgur.com/WlgCOwk)
+- Select new host and enter the following information that refers to FW01.
+- HOST: fw01-brendan
+- IP ADDRESS: 10.0.5.2
+- MAKE SURE to check "CREATE ASSOCIATED (PTR) RECORD" after entering the new host information
+- Click OK for warning about associated pointer record creation
+
+
+
+
+
 
 
