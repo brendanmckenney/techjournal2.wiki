@@ -99,13 +99,51 @@ Enter a DSRM password (used to recover directory)
 Will give you a DNS error but go ahead anyway.
 
 - **NEXT**, go to the DNS tab within server manager and find DNS Manager.
-Create a new forward lookup zone 
-![click here!](https://imgur.com/WlgCOwk)
+Create a new forward lookup zone in brendan.local
 - Select new host and enter the following information that refers to FW01.
 - HOST: fw01-brendan
 - IP ADDRESS: 10.0.5.2
 - MAKE SURE to check "CREATE ASSOCIATED (PTR) RECORD" after entering the new host information
 - Click OK for warning about associated pointer record creation
+
+Now, a Reverse Lookup Zone must be created.
+- Right click on Reverse Lookup Zone and click New Zone
+- Enter **10.0.5.0** 
+
+Pointer Records for both A records of fw01-brendan and ad01-brendan should be created by unchecking and checking the Update PTR check box in both A records.
+
+**Next, named Domain Users must be created on AD01.**
+- On the ADDS tab in Server Manager, right click on AD01-BRENDAN and click on Active Directory Users and Computers
+- Right click on the Users folder under brendan.local and create a new user
+- create a user with the username brendan.mckenney-adm
+- Uncheck "user must change password at next login"
+- Add this user to Domain Admins group
+After this user is created, create another non-privileges user with username brendan.mckenney. Do not add to a group.
+
+TIME TO JOIN WKS01 to the brendan.local.
+Change the dns server on WKS01 to **10.0.5.5**
+
+- Go to Control Panel -> System and Security -> System -> Change Domain -> Domain name should be "brendan"
+- If you can connect, you should be prompted for the credential of the domain administrator
+
+**- END AD01 AND WKS01 DOMAIN JOIN STEPS -**
+
+**- BEGIN DHCP CONFIG -**
+
+The default password for DHCP01 is: **Ch@mpl@1n!20**
+
+Below are the settings that must be applied using the command "nmtui"
+IP Address and Netmask 
+- 10.0.5.3/24
+Gateway
+- 10.0.5.2
+DNS
+- 10.0.5.5
+Search Domain
+- brendan.local
+Hostname
+- dhcp01-brendan
+
 
 
 
