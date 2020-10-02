@@ -133,21 +133,40 @@ Change the dns server on WKS01 to **10.0.5.5**
 The default password for DHCP01 is: **Ch@mpl@1n!20**
 
 Below are the settings that must be applied using the command "nmtui"
-IP Address and Netmask 
-- 10.0.5.3/24
-Gateway
-- 10.0.5.2
-DNS
-- 10.0.5.5
-Search Domain
-- brendan.local
-Hostname
-- dhcp01-brendan
+IP Address and Netmask: 10.0.5.3/24
+Gateway: 10.0.5.2
+DNS: 10.0.5.5
+Search Domain: brendan.local
+Hostname: dhcp01-brendan
+
+Add a privileged, named user by using the steps below.
+Using the root account, enter the command **"useradd brendan"**
+Then, change the password of the name account using the command **"passwd brendan"**
+Finally, add the user to the privileged group using the command **"usermod -a -G wheel brendan"**
+
+Once this is complete, perform a networking test by pinging other system on your network, (WKS01, fw01) and websites on the outside internet
+
+On AD01, add a forward lookup record for DHCP01 and an associated PTR record using the IP address 10.0.5.3 and the hostname dhcp01-brendan.
 
 
+**- END DHCP CONFIG -**
 
 
+> Now that the systems have been configured, we want DHCP to work correctly and we want to be able to show that.
 
+- On AD01, disable Internet Explorer Security. This can be achieved by going to the Local Server section of server manager and clicking on "IE Enhanced Security Configuration"
+- Second step is to install Putty on AD01. Using Putty use the hostname dhcp01-brendan to connect to DHCP 
+- Once connected to dhcp, use the command **sudo yum install dhcp**
+- Accept the download prompt by typing Y
+- configure the dhcp config file. IT IS IMPORTANT THAT THIS IS DONE CORRECTLY TO THE T
+- "vi /etc/dhcp/dhcpd.conf"
+- TYPE THE FOLLOWING VERY CAREFULLY IN THE FILE.
 
+subnet 10.0.5.0 netmask 255.255.255.0 {
+        option routers 10.0.5.2;
+        option subnet-mask 255.255.255.0;
+        option domain-name "brendan.local";
+        option domain-name-servers 10.0.5.5;
+        range 10.0.5.100 10.0.5.150;
 
-
+   
