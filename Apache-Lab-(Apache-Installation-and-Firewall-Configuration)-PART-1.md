@@ -1,5 +1,5 @@
 October 22nd, 2020
-Apache Lab Tech Journal 
+Apache Lab Tech Journal (Apache Installation and Firewall Configuration)
 
 
 First step in this lab was to configure the unconfigured system (web01) to have the correct network and user settings so that it could be joined to my local domain (brendan.local). 
@@ -28,15 +28,6 @@ In order to run more advanced code such as php scripts on the web server, PHP mu
 
 Once this is installed, PHP scripts can be written and included in the /var/www/html/ directory which can be navigated to by a user in a web browser and will display whatever the script has been written to do.
 
-The final step in this lab is to configure the web01 system that it can join your local domain, in my case, brendan.local.
-
-Some packages must be installed in order to make it possible for web01 to join the domain.
-- Using the command "sudo yum install realmd samba samba-common oddjob oddjob-mkhomedir sssd"
--Packages will be installed
-- Once complete, use the command "realm join --user=**your-domain**-**admin-username**@**yourdomain.local** **yourdomain.local**
-- Use command "realm list" to verify the system join to the domain
-
-After domain join is completed, user can log into the web01 system using the domain administrators or domain users credentials. 
 
 
 
