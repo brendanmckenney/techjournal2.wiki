@@ -1,3 +1,6 @@
+October 22nd, 2020
+Apache Lab (Linux Domain Join)
+
 In this tech journal, I will be covering how to join a linux system running CentOS 7 to a local domain. 
 
 **This information is assuming that the necessary changes and configurations have been made to the systems involved to allow for these steps to occur. **
