@@ -6,8 +6,12 @@ Before anything can be installed, we need to make sure the VM's network is worki
 - The system must have an IP address in the 10.0.5.x range.
 - The system must have a named sudo user
 - SSH must be secured (This can be achieved in various ways)
-- Join your CentOS system to the local domain
+- Join your CentOS system to the local domai1n
 - Adjust DNS on the system correctly
+
+- Gateway: 10.0.5.2
+- DNS: 10.0.5.6
+- Search Domain: brendan.local
 
 Okay, now that we're done with the initial system configurations, we can start installing stuff.
 
