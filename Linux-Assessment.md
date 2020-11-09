@@ -13,6 +13,11 @@ Before anything can be installed, we need to make sure the VM's network is worki
 - DNS: 10.0.5.6
 - Search Domain: brendan.local
 
+It would be convenient to join the system to the domain first thing so that we don't have to worry about it.
+- sudo yum install realmd samba samba-common oddjob oddjob-mkhomedir sssd
+- realm join --user=your-domain-admin-username@yourdomain.local yourdomain.local
+- We can use realm.list to verify you've joined your local domain
+
 Okay, now that we're done with the initial system configurations, we can start installing stuff.
 
 
