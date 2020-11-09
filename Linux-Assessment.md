@@ -20,6 +20,12 @@ It would be convenient to join the system to the domain first thing so that we d
 - realm join --user=your-domain-admin-username@yourdomain.local yourdomain.local
 - We can use realm.list to verify you've joined your local domain
 
+One more initial step that might save us at the end:
+- Change firewall rules to allow apache and http
+- sudo firewall-cmd --zone=public --add-service=http
+- sudo firewall-cmd --zone=public --add-port=80/tcp
+- firewall-cmd --reload
+
 Okay, now that we're done with the initial system configurations, we can start installing stuff.
 
 
