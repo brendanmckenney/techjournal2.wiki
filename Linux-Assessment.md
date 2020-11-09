@@ -9,6 +9,7 @@ Before anything can be installed, we need to make sure the VM's network is worki
 - Join your CentOS system to the local domai1n
 - Adjust DNS on the system correctly
 
+- IPv4 address: 10.0.5.5
 - Gateway: 10.0.5.2
 - DNS: 10.0.5.6
 - Search Domain: brendan.local
