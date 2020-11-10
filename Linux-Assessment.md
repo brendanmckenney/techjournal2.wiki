@@ -7,6 +7,7 @@ Before anything can be installed, we need to make sure the VM's network is worki
 - The system must have a named sudo user
 - SSH must be secured (This can be achieved in various ways)
 > Disable root SSH login by going to /etc/ssh/sshd_config and turn off "PermitRootLogin", then restart sshd
+> We can also add our named sudo user to the "AllowUsers" config option in sshd_config file
 - Join your CentOS system to the local domain
 - Adjust DNS records on Windows Server DNS Manager
 
