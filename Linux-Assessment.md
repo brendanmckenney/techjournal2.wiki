@@ -7,7 +7,7 @@ Before anything can be installed, we need to make sure the VM's network is worki
 - The system must have a named sudo user
 - SSH must be secured (This can be achieved in various ways)
 > http://www.techspacekh.com/securing-ssh-access-on-centos-7/
-- Join your CentOS system to the local domai1n
+- Join your CentOS system to the local domain
 - Adjust DNS on the system correctly
 
 - IPv4 address: 10.0.5.5
